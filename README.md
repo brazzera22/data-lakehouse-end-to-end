@@ -81,28 +81,4 @@ docker compose --profile serving --profile bi up -d
 
 ```
 
----
-
-### 2. Deskripsi Proyek untuk CV & LinkedIn
-
-**Untuk CV (Bahasa Indonesia):**
-> **End-to-End Data Lakehouse Pipeline (Olist E-Commerce)** — *Personal Project*
-> * Membangun *pipeline* data *end-to-end* menggunakan Docker Compose di WSL 2 yang mengintegrasikan **PostgreSQL**, **PySpark**, **MinIO**, **ClickHouse**, dan **Grafana**.
-> * Menerapkan pemrosesan data bertahap (Bronze, Silver, Gold) berbasis format Parquet untuk menghasilkan tabel agregasi `gold.monthly_sales_by_state`.
-> * Mengonfigurasi autentikasi dan konektivitas antar-*container* ClickHouse sebagai *serving layer* OLAP dan merancang *dashboard* interaktif di Grafana (KPI *summary*, tren pendapatan bulanan, dan Top 10 *state*).
-
-**Untuk LinkedIn (Singkat & Rapi):**
-> Baru saja menyelesaikan proyek portofolio **End-to-End Data Lakehouse Pipeline** menggunakan dataset e-commerce Olist!
->
-> Alur yang dibangun:
-> `PostgreSQL` → `PySpark (Bronze-Silver-Gold / Parquet)` → `MinIO` → `ClickHouse` → `Grafana`
->
-> Seluruh komponen dijalankan secara lokal menggunakan Docker & WSL 2, mulai dari *ingestion*, transformasi data, konfigurasi autentikasi *serving layer* ClickHouse, hingga visualisasi *dashboard* analitik di Grafana.
->
-> #DataEngineering #DataAnalytics #PySpark #ClickHouse #Grafana #Docker #PostgreSQL
-
----
-
-Kalau file `README.md` di repo kamu sudah ada isinya, kamu cukup mengganti atau menggabungkan bagian di atas, lalu jalankan `git add .`, `git commit -m "docs: update README and add Grafana dashboard"`, dan `git push origin main`.
-
 ```
