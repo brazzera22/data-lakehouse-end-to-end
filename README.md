@@ -26,10 +26,12 @@ PostgreSQL (Source)
 ![Grafana Olist Dashboard](https://github.com/user-attachments/assets/429e08c3-2dc4-485e-989a-8e62f30ffa48)
 Panel yang ditampilkan dari tabel `gold.monthly_sales_by_state`:
 
-1. **KPI Summary (`Stat`):** Total Revenue, Total Orders, dan Average Order Value.
-2. **Tren Pendapatan Bulanan (`Bar chart`):** Pertumbuhan _revenue_ per bulan.
-3. **Top 10 State (`Bar chart`):** Wilayah dengan kontribusi _revenue_ tertinggi.
-4. **Detail Transaksi (`Table`):** Ringkasan metrik per bulan dan negara bagian.
+1. **Monthly Revenue Trend (`Time series`):** Tren pertumbuhan _revenue_ per bulan.
+2. **Monthly Revenue Breakdown (`Bar chart`):** Perbandingan nilai _revenue_ setiap bulan.
+3. **Overall Sales KPI (`Stat`):** Ringkasan Total Revenue, Total Orders, dan Average Order Value.
+4. **Top 10 States by Revenue (`Bar chart`):** 10 wilayah dengan kontribusi _revenue_ tertinggi.
+5. **Top Monthly Sales Detail (`Table`):** Tabel detail metrik per bulan dan negara bagian.
+6. **Revenue Share - Top 5 States (`Pie chart`):** Proporsi kontribusi _revenue_ dari 5 negara bagian teratas.
 
 ## 🚀 Cara Menjalankan Proyek
 
