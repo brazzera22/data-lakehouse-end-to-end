@@ -1,36 +1,106 @@
-# End-to-End Data Lakehouse Pipeline
+# End-to-End Data Lakehouse Pipeline (Olist E-Commerce)
 
-Portofolio Data Engineering yang membangun arsitektur **Data Lakehouse** menggunakan stack open-source berbasis Docker (dijalankan secara bertahap dengan Docker Compose Profiles agar ramah RAM).
+Proyek _end-to-end data lakehouse_ yang mengolah data e-commerce Olist dari database transaksional hingga menjadi dashboard analitik interaktif menggunakan **Medallion Architecture** (Bronze, Silver, Gold).
 
-## Arsitektur Sistem
+## 🏗️ Arsitektur Pipeline
 
-```mermaid
-flowchart LR
-    subgraph Source["1. Data Source & Ingestion"]
-        CSV["Raw CSV Files\n(data/raw/)"]
-        PY["Python Ingest\n(01_ingest_postgres.py)"]
-        PG[("PostgreSQL 16\n(schema: raw)")]
-    end
+```text
+PostgreSQL (Source)
+   └──► Apache Spark / PySpark (ELT: Bronze → Silver → Gold / Parquet)
+           └──► ClickHouse (Serving Layer: gold.monthly_sales_by_state)
+                   └──► Grafana (BI & Interactive Dashboard)
 
-    subgraph Storage["2. Object Storage (S3)"]
-        S3[("SeaweedFS S3\nBronze / Silver / Gold")]
-    end
+```
 
-    subgraph Compute["3. Processing & Query"]
-        SPARK["Apache Spark 3.5\n(PySpark Transform)"]
-        TRINO["Trino\n(Distributed SQL)"]
-    end
+## 🛠️ Tech Stack
 
-    subgraph Serving["4. Serving & BI"]
-        CH[("ClickHouse\n(OLAP Mart)")]
-        GRAF["Grafana\n(Dashboard)"]
-    end
+- **Source Database:** PostgreSQL (`lakehouse_db`)
+- **Processing Engine:** Apache Spark (PySpark)
+- **Object Storage / Lakehouse:** MinIO (Parquet format)
+- **Serving Layer (OLAP):** ClickHouse (`gold` database)
+- **Visualization:** Grafana
+- **Containerization:** Docker & Docker Compose (WSL 2 Ubuntu)
 
-    CSV --> PY --> PG
-    PG --> SPARK
-    SPARK <--> S3
-    S3 --> TRINO
-    SPARK --> CH
-    TRINO --> GRAF
-    CH --> GRAF
+## 📊 Preview Dashboard
+
+![Grafana Olist Dashboard](https://github.com/user-attachments/assets/429e08c3-2dc4-485e-989a-8e62f30ffa48)
+Panel yang ditampilkan dari tabel `gold.monthly_sales_by_state`:
+
+1. **KPI Summary (`Stat`):** Total Revenue, Total Orders, dan Average Order Value.
+2. **Tren Pendapatan Bulanan (`Bar chart`):** Pertumbuhan _revenue_ per bulan.
+3. **Top 10 State (`Bar chart`):** Wilayah dengan kontribusi _revenue_ tertinggi.
+4. **Detail Transaksi (`Table`):** Ringkasan metrik per bulan dan negara bagian.
+
+## 🚀 Cara Menjalankan Proyek
+
+1. **Clone repositori**
+
+```bash
+git clone [https://github.com/brazzera22/data-lakehouse-end-to-end.git](https://github.com/brazzera22/data-lakehouse-end-to-end.git)
+cd data-lakehouse-end-to-end
+
+```
+
+2. **Siapkan file `.env`**
+   Buat file `.env` di root folder (file ini diabaikan oleh `.gitignore` demi keamanan):
+
+```env
+# Database Sumber (PostgreSQL)
+POSTGRES_USER=admin
+POSTGRES_PASSWORD=your_password
+POSTGRES_DB=lakehouse_db
+POSTGRES_PORT=5432
+
+# Storage & Lakehouse (MinIO)
+MINIO_ROOT_USER=minioadmin
+MINIO_ROOT_PASSWORD=your_password
+
+# Serving Layer (ClickHouse)
+CLICKHOUSE_USER=default
+CLICKHOUSE_PASSWORD=your_password
+
+```
+
+3. **Jalankan seluruh service Docker**
+
+```bash
+docker compose --profile serving --profile bi up -d
+
+```
+
+4. **Akses Grafana**
+
+- Buka `http://localhost:3000`
+- Tambahkan Data Source **ClickHouse** dengan konfigurasi:
+- **Server Address:** `lakehouse_clickhouse`
+- **Port:** `8123` (HTTP) atau `9000` (Native)
+- **Username / Password:** sesuai isi `.env`
+- **Default Database:** `gold`
+
+```
+
+---
+
+### 2. Deskripsi Proyek untuk CV & LinkedIn
+
+**Untuk CV (Bahasa Indonesia):**
+> **End-to-End Data Lakehouse Pipeline (Olist E-Commerce)** — *Personal Project*
+> * Membangun *pipeline* data *end-to-end* menggunakan Docker Compose di WSL 2 yang mengintegrasikan **PostgreSQL**, **PySpark**, **MinIO**, **ClickHouse**, dan **Grafana**.
+> * Menerapkan pemrosesan data bertahap (Bronze, Silver, Gold) berbasis format Parquet untuk menghasilkan tabel agregasi `gold.monthly_sales_by_state`.
+> * Mengonfigurasi autentikasi dan konektivitas antar-*container* ClickHouse sebagai *serving layer* OLAP dan merancang *dashboard* interaktif di Grafana (KPI *summary*, tren pendapatan bulanan, dan Top 10 *state*).
+
+**Untuk LinkedIn (Singkat & Rapi):**
+> Baru saja menyelesaikan proyek portofolio **End-to-End Data Lakehouse Pipeline** menggunakan dataset e-commerce Olist!
+>
+> Alur yang dibangun:
+> `PostgreSQL` → `PySpark (Bronze-Silver-Gold / Parquet)` → `MinIO` → `ClickHouse` → `Grafana`
+>
+> Seluruh komponen dijalankan secara lokal menggunakan Docker & WSL 2, mulai dari *ingestion*, transformasi data, konfigurasi autentikasi *serving layer* ClickHouse, hingga visualisasi *dashboard* analitik di Grafana.
+>
+> #DataEngineering #DataAnalytics #PySpark #ClickHouse #Grafana #Docker #PostgreSQL
+
+---
+
+Kalau file `README.md` di repo kamu sudah ada isinya, kamu cukup mengganti atau menggabungkan bagian di atas, lalu jalankan `git add .`, `git commit -m "docs: update README and add Grafana dashboard"`, dan `git push origin main`.
+
 ```
