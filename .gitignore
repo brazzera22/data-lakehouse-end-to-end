@@ -228,3 +228,4 @@ data/raw/
 *.db
 postgres_data/
 hdfs_data/
+data/lakehouse/
