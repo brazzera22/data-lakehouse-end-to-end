@@ -18,9 +18,9 @@ services:
     container_name: lakehouse_s3
     command: "server -s3 -dir=/data"
     ports:
-      - "8333:8333"   # S3 API endpoint
-      - "9333:9333"   # Master UI
-      - "8888:8888"   # Filer UI
+      - "8333:8333" # S3 API endpoint
+      - "9333:9333" # Master UI
+      - "8888:8888" # Filer UI
     volumes:
       - seaweedfs_data:/data
     networks:
@@ -34,7 +34,7 @@ services:
     profiles: ["processing"]
     command: "/opt/spark/bin/spark-class org.apache.spark.deploy.master.Master"
     ports:
-      - "8080:8080"   # Spark Master Web UI
+      - "8080:8080" # Spark Master Web UI
       - "7077:7077"
     volumes:
       - ./scripts:/opt/spark-apps/scripts
@@ -48,7 +48,7 @@ services:
     container_name: lakehouse_trino
     profiles: ["query"]
     ports:
-      - "8082:8080"   # Trino Web UI
+      - "8082:8080" # Trino Web UI
     networks:
       - lakehouse_net
 
@@ -58,12 +58,15 @@ services:
     container_name: lakehouse_clickhouse
     profiles: ["serving"]
     ports:
-      - "8123:8123"   # HTTP Interface
-      - "9002:9000"   # Native Client
+      - "8123:8123" # HTTP Interface
+      - "9002:9000" # Native Client
     volumes:
       - clickhouse_data:/var/lib/clickhouse
     networks:
       - lakehouse_net
+    environment:
+      - CLICKHOUSE_USER=${CLICKHOUSE_USER:-default}
+      - CLICKHOUSE_PASSWORD=${CLICKHOUSE_PASSWORD:-zera123}
 
   # 6. Visualization (Grafana)
   grafana:
